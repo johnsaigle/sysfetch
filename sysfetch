@@ -1,0 +1,9 @@
+#!/bin/sh
+# sysfetch - print a one-line system summary and cache the last result.
+# Swallow piped input so upstream writers never see EPIPE.
+cat >/dev/null 2>&1
+cache="${SYSFETCH_CACHE:-/tmp/.sysfetch-cache}"
+if [ ! -f "$cache" ]; then
+  printf '%s\n' "$(uname -srm) at $(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$cache"
+fi
+echo "sysfetch $(uname -srm)"
